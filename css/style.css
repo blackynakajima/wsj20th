@@ -403,3 +403,5 @@ details p[data-todo]{display:inline-block;margin:0 4px 24px;padding:6px 10px}
   .hero-collage{order:-1;height:clamp(270px,74vw,440px);margin:0 0 20px}
   .hero{padding-top:16px}
 }
+/* 登場アニメの後はスクロール演出に任せる（fillを残さない） */
+.hero-collage .hero-num{animation-fill-mode:backwards;will-change:transform,opacity}

@@ -55,6 +55,30 @@ const SURVEY_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeucoSwzFCIxbbngnot
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* --- hero: スクロールで「20」が薄くなりながら、遅れて上へ抜ける --- */
+  const num = document.querySelector('.hero-collage .hero-num');
+  const col = document.querySelector('.hero-collage');
+  if (num && col && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let target = 0, now = 0, ticking = false;
+    const measure = () => {
+      const r = col.getBoundingClientRect();
+      // コラージュが画面上端から抜けていく割合（0〜1）
+      target = Math.min(1, Math.max(0, (-r.top + 40) / (r.height * 0.9)));
+      if (!ticking) { ticking = true; requestAnimationFrame(step); }
+    };
+    const step = () => {
+      now += (target - now) * 0.09;           // 追いかけ係数：小さいほど遅れてついてくる
+      const h = col.offsetHeight;
+      num.style.transform = 'translateY(' + (-now * h * 0.55).toFixed(1) + 'px)';
+      num.style.opacity = (1 - now * 0.9).toFixed(3);
+      if (Math.abs(target - now) > 0.001) requestAnimationFrame(step);
+      else ticking = false;
+    };
+    addEventListener('scroll', measure, { passive: true });
+    addEventListener('resize', measure);
+    measure();
+  }
+
   /* --- photos: marquee / gallery / lightbox --- */
   const P = window.WSJ_PHOTOS || [];
   const PER = window.WSJ_PERIODS || [];
