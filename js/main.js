@@ -3,7 +3,7 @@
 /* ===== 公開時にここだけ書き換える =====
    Googleフォームの「回答用URL」（https://docs.google.com/forms/d/e/.../viewform）
    空のままなら「公開準備中」表示になる */
-const SURVEY_URL = '';
+const SURVEY_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeucoSwzFCIxbbngnotCJSYUoMfA-3BZh9Vx-CgxvFCmWz4FA/viewform';
 /* ======================================= */
 
 (() => {
