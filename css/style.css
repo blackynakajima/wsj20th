@@ -263,3 +263,112 @@ details p[data-todo]{display:inline-block;margin:0 4px 24px;padding:6px 10px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv{opacity:1;translate:none}
 }
+
+/* ===================== Ver.09 写真まわり ===================== */
+/* THEN / NOW */
+.thennow{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,.85fr)}
+.then,.nowph{margin:0;position:relative;overflow:hidden;height:clamp(280px,32vw,480px)}
+.then img,.nowph img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.then img{filter:grayscale(1) contrast(1.05);opacity:1}
+.nowph img{transition:scale 9s ease-out}
+.nowph figcaption{position:absolute;left:0;bottom:0;background:var(--yellow);color:var(--navy);font-size:12px;padding:8px 14px;display:flex;gap:10px;align-items:center;font-weight:700}
+.nowph figcaption b{font:900 12px/1 var(--en);letter-spacing:.2em;color:var(--red)}
+.then figcaption{font-weight:700}
+
+/* 流れる写真の帯 */
+.marquee{overflow:hidden;background:var(--navy);padding:10px 0;border-top:4px solid var(--yellow)}
+.marquee-track{display:flex;gap:10px;width:max-content;animation:mq 90s linear infinite}
+.marquee-track img{height:clamp(90px,10vw,140px);width:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* 章の中の写真 */
+.sec-photo{margin:40px 0 0;position:relative}
+.sec-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;box-shadow:10px 10px 0 var(--yellow)}
+.sec-photo figcaption,.band figcaption{font-size:12px;color:var(--mute);margin-top:14px;font-weight:700;letter-spacing:.04em}
+.tilt-l{rotate:-1.5deg}.tilt-r{rotate:1.5deg}
+.survey .sec-photo img{box-shadow:10px 10px 0 var(--navy)}
+.survey .sec-photo figcaption{color:var(--navy)}
+.band{margin:40px 0 0}
+.band img{width:100%;aspect-ratio:21/8;object-fit:cover;object-position:50% 60%}
+.survey-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.survey-head .sec-photo{margin:0}
+
+/* 写真アーカイブ */
+.photos{background:var(--navy);color:#fff}
+.photos .sec-label{color:#fff}
+.photos .sec-label span{color:#fff;border-color:var(--yellow)}
+.photos h2{color:#fff}
+.photos-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:end}
+.photos-head p{font-size:15px;color:#d6e2ea}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin:40px 0 20px}
+.ptabs button{font:700 14px/1 var(--en);background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);padding:10px 16px;cursor:pointer;display:flex;gap:8px;align-items:center;transition:background .2s,border-color .2s}
+.ptabs button small{font-size:11px;opacity:.7}
+.ptabs button:hover{border-color:#fff}
+.ptabs button[aria-selected="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.pcell{position:relative;padding:0;border:0;background:#0f2234;cursor:zoom-in;aspect-ratio:4/3;overflow:hidden;display:block}
+.pcell img{width:100%;height:100%;object-fit:cover;transition:scale .5s var(--ease),opacity .3s}
+.pcell span{position:absolute;left:0;bottom:0;background:rgba(35,61,85,.85);color:#fff;font:700 11px/1 var(--ja);padding:6px 9px;letter-spacing:.04em}
+.pcell:hover img,.pcell:focus-visible img{scale:1.06}
+.pempty{border:2px dashed rgba(255,255,255,.35);padding:40px 24px;text-align:center;font-size:15px}
+.pempty b{display:block;color:var(--yellow);font-size:18px;margin-bottom:6px}
+.photos-foot{margin-top:40px;display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center}
+.photos-foot p{font-size:13px;color:#d6e2ea;flex:1;min-width:260px}
+.photos-foot a:not(.btn){color:var(--yellow)}
+.photos .btn{box-shadow:5px 5px 0 #fff}
+.photos .btn:hover{box-shadow:7px 7px 0 #fff}
+
+/* 拡大表示 */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(10,20,30,.94);display:grid;grid-template-columns:64px 1fr 64px;align-items:center}
+.lb[hidden]{display:none}
+.lb figure{margin:0;text-align:center;grid-column:2}
+.lb img{max-width:100%;max-height:82vh;margin:auto;object-fit:contain}
+.lb figcaption{color:#fff;font-size:14px;margin-top:14px;font-weight:700}
+.lb-nav,.lb-close{background:transparent;border:0;color:#fff;font-size:44px;line-height:1;cursor:pointer;width:64px;height:64px}
+.lb-prev{grid-column:1;grid-row:1}.lb-next{grid-column:3;grid-row:1}
+.lb-close{position:absolute;top:8px;right:8px;font-size:36px}
+.lb-nav:hover,.lb-close:hover{color:var(--yellow)}
+.lb-open{overflow:hidden}
+
+@media (max-width:900px){
+  .thennow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .then,.nowph{height:clamp(180px,42vw,320px)}
+  .now{grid-column:1/-1}
+  .survey-head,.photos-head{grid-template-columns:1fr}
+  .band img{aspect-ratio:16/9}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+@media (max-width:560px){
+  .then figcaption,.nowph figcaption{font-size:11px;padding:6px 10px}
+  .ptabs button{padding:9px 12px;font-size:13px}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .lb{grid-template-columns:44px 1fr 44px}
+  .lb-nav{width:44px;font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  .marquee{overflow-x:auto}
+  .tilt-l,.tilt-r{rotate:none}
+}
+
+/* ヒーローの写真コラージュ */
+.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.hero-collage{position:relative;height:clamp(460px,46vw,620px)}
+.hero-collage .hero-num{position:absolute;left:-.04em;top:50%;translate:0 -52%;z-index:0;margin:0}
+.hc{position:absolute;margin:0;background:#fff;padding:8px 8px 30px;box-shadow:0 14px 30px rgba(35,61,85,.18);z-index:1;animation:hcIn 1s var(--ease) both}
+.hc img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.hc figcaption{position:absolute;left:10px;bottom:7px;font:800 11px/1 var(--en);letter-spacing:.12em;color:var(--navy)}
+.hc1{width:56%;right:2%;top:2%;rotate:3deg;animation-delay:.25s}
+.hc2{width:50%;left:4%;bottom:4%;rotate:-4deg;animation-delay:.45s}
+.hc3{width:38%;right:6%;bottom:0;rotate:5deg;z-index:2;animation-delay:.65s}
+.hc3 img{aspect-ratio:16/10}
+@keyframes hcIn{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
+.hero-copy{padding-left:clamp(0px,2vw,24px)}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-collage{order:2;height:clamp(300px,82vw,460px);margin-top:28px}
+  .hero-collage .hero-num{font-size:clamp(200px,58vw,340px)}
+  .hc{padding:6px 6px 24px}
+}
+.nw{white-space:nowrap}
+.band img{object-position:50% 12%}
+.now-q{font-size:clamp(22px,2.2vw,32px)}

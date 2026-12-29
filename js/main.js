@@ -55,6 +55,91 @@ const SURVEY_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeucoSwzFCIxbbngnot
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* --- photos: marquee / gallery / lightbox --- */
+  const P = window.WSJ_PHOTOS || [];
+  const PER = window.WSJ_PERIODS || [];
+  const thumb = id => 'assets/photos/thumb/' + id + '.jpg';
+  const full = id => 'assets/photos/full/' + id + '.jpg';
+  const label = p => p.year + '　' + p.place + (p.cap ? '・' + p.cap : '');
+
+  const mq = document.getElementById('marquee');
+  if (mq && P.length) {
+    const html = P.map(p => '<img src="' + thumb(p.id) + '" alt="" loading="lazy" width="320" height="213">').join('');
+    mq.innerHTML = html + html; // 2周分並べて切れ目なく流す
+  }
+
+  const grid = document.getElementById('pgrid');
+  const tabs = document.getElementById('ptabs');
+  const empty = document.getElementById('pempty');
+  let shown = P;
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+  let cur = 0, lastFocus = null;
+
+  function render(list) {
+    shown = list;
+    grid.innerHTML = list.map((p, i) =>
+      '<button class="pcell" type="button" data-i="' + i + '" aria-label="' + label(p) + 'の写真を拡大">' +
+      '<img src="' + thumb(p.id) + '" alt="" loading="lazy"><span>' + p.year + '　' + p.place + '</span></button>'
+    ).join('');
+    empty.hidden = list.length > 0;
+  }
+  if (grid && tabs) {
+    const opts = [{ label: 'すべて', from: 0, to: 9999 }].concat(PER);
+    tabs.innerHTML = opts.map((o, i) => {
+      const n = P.filter(p => p.year >= o.from && p.year <= o.to).length;
+      return '<button type="button" role="tab" aria-selected="' + (i === 0) + '" data-i="' + i + '">' + o.label + '<small>' + n + '</small></button>';
+    }).join('');
+    tabs.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const o = opts[+b.dataset.i];
+      tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+      render(P.filter(p => p.year >= o.from && p.year <= o.to));
+    });
+    grid.addEventListener('click', e => {
+      const c = e.target.closest('.pcell'); if (c) open(+c.dataset.i);
+    });
+    render(P);
+  }
+
+  function show(i) {
+    cur = (i + shown.length) % shown.length;
+    const p = shown[cur];
+    lbImg.src = full(p.id);
+    lbImg.alt = label(p);
+    lbCap.textContent = label(p) + '　（' + (cur + 1) + ' / ' + shown.length + '）';
+  }
+  function open(i) {
+    lastFocus = document.activeElement;
+    lb.hidden = false; document.body.classList.add('lb-open');
+    show(i); document.getElementById('lbClose').focus();
+  }
+  function shut() {
+    lb.hidden = true; document.body.classList.remove('lb-open');
+    if (lastFocus) lastFocus.focus();
+  }
+  if (lb) {
+    document.getElementById('lbClose').onclick = shut;
+    document.getElementById('lbPrev').onclick = () => show(cur - 1);
+    document.getElementById('lbNext').onclick = () => show(cur + 1);
+    lb.addEventListener('click', e => { if (e.target === lb) shut(); });
+    addEventListener('keydown', e => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') shut();
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+    });
+    let sx = null;
+    lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+      sx = null;
+    });
+  }
+
   if (!('IntersectionObserver' in window)) return;
 
   /* --- current section in nav --- */
@@ -73,7 +158,7 @@ const SURVEY_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeucoSwzFCIxbbngnot
 
   /* --- reveal --- */
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const targets = document.querySelectorAll('.sec h2, .quote, .prose, .three li, .who-card, .share, .timeline li, .archive, .list, .faq-list, .final-cta h2');
+  const targets = document.querySelectorAll('.sec h2, .quote, .prose, .three li, .who-card, .share, .timeline li, .sec-photo, .band, .pgrid, .list, .faq-list, .final-cta h2');
   const rvObs = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); }
   }), { threshold: .12 });
