@@ -14,18 +14,25 @@ window.WSJ_PHOTOS = [
   { id: '2017-suzuka-03', year: 2017, place: '鈴鹿', cap: 'テントでの座学' },
   { id: '2017-suzuka-04', year: 2017, place: '鈴鹿', cap: 'テントでの座学' },
   { id: '2017-suzuka-05', year: 2017, place: '鈴鹿', cap: 'スクールの様子' },
+  { id: '2017-yufuin-01', year: 2017, place: '由布院', cap: 'スクールの様子' },
   { id: '2018-miyama-01', year: 2018, place: '美山', cap: 'サイクリング' },
   { id: '2018-miyama-02', year: 2018, place: '美山', cap: 'サイクリング' },
   { id: '2018-miyama-03', year: 2018, place: '美山', cap: 'サマーキャンプ' },
   { id: '2018-suzuka-01', year: 2018, place: '鈴鹿', cap: 'スクールの様子' },
-  { id: '2019-osaka-01',  year: 2019, place: '大阪', cap: '' },
+  { id: '2018-suzuka-02', year: 2018, place: '鈴鹿', cap: 'シマノ鈴鹿' },
   { id: '2019-miyama-01', year: 2019, place: '美山', cap: 'みんなで走る' },
   { id: '2019-miyama-02', year: 2019, place: '美山', cap: 'サマーキャンプ' },
   { id: '2019-miyama-03', year: 2019, place: '美山', cap: '猫と遊ぶ' },
   { id: '2019-miyama-04', year: 2019, place: '美山', cap: 'コーンの間を走る' },
+  { id: '2019-osaka-01', year: 2019, place: '大阪', cap: '' },
+  { id: '2020-miyama-01', year: 2020, place: '美山', cap: 'サイクリング' },
+  { id: '2020-miyama-02', year: 2020, place: '美山', cap: 'サイクリング' },
   { id: '2021-miyama-01', year: 2021, place: '美山', cap: '幼児クラス' },
   { id: '2021-miyama-02', year: 2021, place: '美山', cap: 'スクールの様子' },
-  { id: '2021-miyama-03', year: 2021, place: '美山', cap: '幼児クラス' }
+  { id: '2021-miyama-03', year: 2021, place: '美山', cap: '幼児クラス' },
+  { id: '2021-miyama-04', year: 2021, place: '美山', cap: 'シクロ教室' },
+  { id: '2021-osaka-01', year: 2021, place: '大阪', cap: 'サイクルモード' },
+  { id: '2021-sakai-01', year: 2021, place: '堺', cap: 'スクールの様子' }
 ];
 
 /* 年代の区切り（写真がない区切りも表示して、提供を呼びかける） */
